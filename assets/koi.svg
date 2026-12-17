@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+<title id="title">Pez koi</title>
+<rect x="12" y="53" width="41" height="4" fill="#286b62" opacity=".25"/>
+<!-- tail and fins outline --> <path fill="#9c4c48" d="M8 28h7v-6h5v7h5v8h-5v7h-5v-6H8zM27 43h8v8h-8zM42 43h8v8h-8z"/>
+<!-- fish silhouette --> <path fill="#9c4c48" d="M17 24h7v-5h25v5h6v6h4v10h-4v6h-6v4H24v-4h-7v-5h-5V29h5z"/>
+<path fill="#fff0cf" d="M18 25h8v-4h21v4h6v6h4v8h-4v6h-7v4H25v-4h-7v-5h-4V30h4z"/>
+<!-- orange patches --> <path fill="#ef8a50" d="M27 21h10v4h-4v5h-7v-4h-3v-3h4zM43 32h8v5h4v4h-9v-4h-4zM19 38h7v7h-7z"/>
+<!-- fins --> <path fill="#e98455" d="M30 43h8v8h-5v-3h-3zM43 43h7v7h-5v-3h-2zM9 29h8v7h-4v-3H9z"/>
+<!-- face --> <rect x="48" y="29" width="3" height="4" fill="#26344c"/><rect x="49" y="29" width="1" height="1" fill="#fff"/><rect x="54" y="37" width="2" height="2" fill="#a64f62"/>
+<!-- whisker --> <rect x="51" y="26" width="4" height="2" fill="#d16d51"/><rect x="54" y="24" width="2" height="3" fill="#d16d51"/>
+<!-- scales --> <rect x="29" y="32" width="3" height="3" fill="#f4c18b"/><rect x="35" y="36" width="3" height="3" fill="#f4c18b"/><rect x="25" y="39" width="3" height="3" fill="#f4c18b"/>
+<!-- sparkle --> <rect x="13" y="14" width="3" height="3" fill="#fff1ae"/><rect x="14" y="11" width="1" height="3" fill="#fff1ae"/>
+</svg>
