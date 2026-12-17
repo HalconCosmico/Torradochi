@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+<title id="title">Dragón oriental</title>
+<rect x="10" y="54" width="45" height="4" fill="#286b62" opacity=".25"/>
+<!-- tail --> <path fill="#9c4c48" d="M13 38h7v7h7v5h-8v-4h-6zM9 44h5v5h-5z"/>
+<!-- body outline --> <path fill="#a34f49" d="M17 35h7v-7h8v-4h9v4h8v5h5v10h-5v6h-8v4H26v-4h-7v-5h-5v-5h3z"/>
+<!-- body --> <path fill="#e98965" d="M19 35h7v-6h8v-4h7v4h8v5h5v7h-5v6h-8v4H27v-4h-7v-5h-4v-4h3z"/>
+<!-- belly --> <path fill="#ffd08a" d="M27 41h17v5h-4v4H29v-4h-2z"/><rect x="31" y="44" width="10" height="2" fill="#edac70"/>
+<!-- legs --> <path fill="#b95e50" d="M25 47h6v7h-4v-2h-2zM42 47h6v7h-4v-2h-2z"/><rect x="24" y="53" width="8" height="2" fill="#f5bb78"/><rect x="41" y="53" width="8" height="2" fill="#f5bb78"/>
+<!-- head --> <path fill="#a34f49" d="M34 14h13v4h7v5h5v9h-5v5H39v-4h-6v-6h-4v-7h5z"/>
+<path fill="#f39b70" d="M36 16h10v4h7v5h4v6h-4v4H40v-4h-5v-6h-3v-5h4z"/>
+<!-- horns --> <path fill="#ffd36b" d="M34 17h-5v-6h4v4h4v3zM47 16h4v-6h-4v4h-4v3z"/>
+<!-- mane --> <path fill="#e8b65f" d="M34 21h-5v4h4v4h4v-5h-3zM47 21h5v4h-4v4h-4v-5h3z"/>
+<!-- eyes and muzzle --> <rect x="46" y="24" width="3" height="3" fill="#28344c"/><rect x="47" y="24" width="1" height="1" fill="#fff"/><rect x="54" y="29" width="3" height="2" fill="#a34f49"/><rect x="49" y="32" width="5" height="2" fill="#b95e50"/>
+<!-- whiskers --> <rect x="52" y="35" width="6" height="2" fill="#fff0c8"/><rect x="56" y="33" width="2" height="2" fill="#fff0c8"/>
+<!-- belly details --> <rect x="31" y="48" width="2" height="2" fill="#e89b69"/><rect x="36" y="48" width="2" height="2" fill="#e89b69"/>
+<!-- tiny flame/spark --> <rect x="12" y="17" width="3" height="3" fill="#fff0a5"/><rect x="13" y="13" width="1" height="4" fill="#fff0a5"/><rect x="10" y="18" width="2" height="1" fill="#fff0a5"/>
+</svg>
