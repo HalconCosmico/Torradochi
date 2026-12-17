@@ -1,0 +1,98 @@
+:root{--bg:#1d2b53;--panel:#2a3a73;--dark:#16204a;--border:#0b1230;--text:#fdf6e3;--dim:#a9b6e0;--accent:#ffd93b;--good:#6fdc8c;--bad:#ff5d6c;--font:ui-monospace,Menlo,Consolas,"Courier New",monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--border);color:var(--text);font-family:var(--font);overscroll-behavior:none;user-select:none}
+svg{image-rendering:pixelated;display:block}
+button{font-family:var(--font);cursor:pointer}
+[hidden]{display:none!important}
+#app{height:100dvh;max-width:480px;margin:0 auto;position:relative;overflow:hidden}
+.home{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);position:relative}
+.phase-slime{background:linear-gradient(#8fd0ff 0 17%,#a9ddff 17% 34%,#c6ebff 34% 46%,#6fbf5a 46% 100%)}
+.phase-koi{background:linear-gradient(#ffc99a 0 17%,#ffd9b5 17% 34%,#ffe8cf 34% 46%,#4aa3d9 46% 100%)}
+.phase-dragon{background:linear-gradient(#241a52 0 17%,#382a73 17% 34%,#503b92 34% 46%,#5b4a9e 46% 100%)}
+.ground{position:absolute;left:0;right:0;top:46%;bottom:0;background:repeating-linear-gradient(transparent 0 26px,rgba(0,0,0,.12) 26px 34px);pointer-events:none}
+.cloud{position:absolute;width:6px;height:6px;background:#fff;opacity:.85;box-shadow:6px 0 #fff,12px 0 #fff,18px 0 #fff,-6px 6px #fff,0 6px #fff,6px 6px #fff,12px 6px #fff,18px 6px #fff,24px 6px #fff;transform:scale(2);transform-origin:0 0;pointer-events:none}
+.star{position:absolute;width:4px;height:4px;background:#fff0a8;pointer-events:none}
+.top{position:relative;text-align:center;padding-top:10px}
+.name{font-size:26px;font-weight:800;color:#fff;text-shadow:2px 2px 0 var(--border)}
+.sub{display:inline-block;margin-top:4px;font-size:12px;background:rgba(11,18,48,.55);padding:2px 8px;color:#fff}
+.petarea{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.bubbles{display:flex;gap:8px;min-height:38px;margin-bottom:6px}
+.bubble{background:#fff;border:3px solid var(--border);border-radius:8px;padding:4px}
+.pet{position:relative}
+.pet svg{width:min(58vw,250px);height:auto}
+.pet-idle{animation:bob .8s steps(3) infinite alternate}
+.pet-eat{animation:chew .25s steps(2) infinite alternate}
+.pet-play{animation:hop .55s steps(5) infinite alternate}
+.pet-attention{animation:hop 1s steps(4) infinite alternate}
+.pet-sleep{animation:breathe 1.8s steps(3) infinite alternate}
+.pet-evolve{animation:shake .08s steps(2) infinite alternate}
+.pet-dead{animation:none}
+@keyframes bob{to{transform:translateY(-8px)}}
+@keyframes chew{to{transform:translateY(-4px) scaleY(.94)}}
+@keyframes hop{to{transform:translateY(-34px)}}
+@keyframes breathe{to{transform:scaleY(.95)}}
+@keyframes shake{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+.fx{position:absolute;left:50%;top:10%;opacity:0;animation:up 1.3s linear infinite}
+.fx.down{animation-name:down}
+@keyframes up{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
+@keyframes down{0%{transform:translateY(-110px);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateY(0);opacity:0}}
+.panel{position:relative;margin:0 12px;padding:12px;background:rgba(22,32,74,.93);border:3px solid var(--border);border-radius:10px}
+.needs{margin-bottom:8px;font-size:12px;line-height:1.5}
+.needs b{color:var(--accent)}
+.stat{display:flex;align-items:center;margin:3px 0;font-size:12px;font-weight:800}
+.stat .l{width:84px}.stat .v{width:34px;text-align:right;font-weight:400}
+.bar{flex:1;display:flex;gap:2px;background:var(--border);padding:2px;border-radius:4px}
+.bar i{flex:1;height:14px;background:#0b1230}
+.row{display:flex;gap:8px;margin-top:8px}
+.btn{position:relative;flex:1;border:3px solid var(--border);border-radius:6px;background:var(--accent);color:var(--border);font-weight:800;font-size:13px;padding:10px 6px;min-height:62px;box-shadow:0 4px 0 var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--border)}
+.btn:disabled{background:#4a5380;color:#8e97c4;cursor:default}
+.btn .ic{font-size:22px;line-height:1}
+.btn.sm{min-height:42px;padding:6px;flex-direction:row}
+.btn .badge{position:absolute;top:-9px;right:-5px;background:var(--bad);color:#fff;border:2px solid var(--border);border-radius:10px;min-width:20px;height:20px;font-size:11px;line-height:16px}
+.c-eat{background:#ffb36b}.c-play{background:#ffe36b}.c-clean{background:#8fe3ff}.c-special{background:#d9b3ff}.c-nav{background:#c9d4ff}.c-bad{background:var(--bad);color:#fff}.c-good{background:var(--good)}
+.nav{position:relative;display:flex;gap:6px;padding:12px 8px}
+.nav .btn{min-height:50px;font-size:10px;padding:4px}
+.nav .btn .ic{font-size:18px}
+.toast,#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(11,18,48,.9);color:#fff;padding:6px 12px;font-size:13px;z-index:60;border:2px solid var(--border)}
+#debug-fab{position:fixed;top:calc(env(safe-area-inset-top) + 6px);right:8px;z-index:70;background:var(--bad);color:#fff;border:3px solid var(--border);border-radius:6px;padding:4px 8px;font-weight:800;font-size:12px}
+#sheet{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;justify-content:center}
+.sheet-in{width:100%;max-width:480px;display:flex;flex-direction:column;height:100%;padding-top:env(safe-area-inset-top)}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;padding:12px;border-bottom:3px solid var(--border)}
+.sheet-h h1{margin:0;font-size:18px}
+.sheet-h button{background:none;border:0;color:var(--accent);font-weight:800;font-size:14px;width:80px;text-align:left}
+.sheet-body{flex:1;overflow-y:auto;padding:14px 14px 60px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:3px solid var(--border);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.card h2{margin:0;color:var(--accent);font-size:14px}
+.card p{margin:0;font-size:13px;line-height:1.5}
+.dim{color:var(--dim)}
+.grid{display:flex;flex-wrap:wrap;gap:10px}
+.cell{width:calc(33.3% - 7px);background:var(--dark);border-radius:6px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px}
+.cell svg{width:60px;height:60px}
+.reward{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--dark);border-radius:8px;padding:12px}
+.reward svg{width:60px;height:auto}
+.chest{display:flex;align-items:center;gap:14px}
+.chest svg{width:72px;height:auto}
+.shake{animation:shake .08s steps(2) 8 alternate}
+.stepper{display:flex;align-items:center;justify-content:space-between;font-weight:800}
+.stepper .btn{flex:0 0 52px;min-height:38px}
+input[type=text]{background:var(--dark);color:var(--text);font:16px var(--font);padding:10px;border-radius:6px;border:2px solid var(--border);width:100%;user-select:text}
+.sw{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.sw button{width:56px;height:30px;border-radius:15px;border:3px solid var(--border);background:#4a5380;position:relative}
+.sw button.on{background:var(--good)}
+.sw button::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .1s}
+.sw button.on::after{left:28px}
+.death{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;flex:1;padding:16px;position:relative}
+.death .card{width:100%;align-items:center;text-align:center;background:rgba(22,32,74,.94)}
+#evo{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+#evo .t{color:var(--accent);font-size:20px;font-weight:800;white-space:pre-line}
+#evo .pet svg{width:min(60vw,260px)}
+#evo::before{content:"";position:absolute;inset:0;background:rgba(11,18,48,.55)}
+#evo>*{position:relative}
+#evo .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:2;pointer-events:none}
+#evo .flash.go{animation:flash 1s ease-out forwards}
+#evo .flash.long{animation-duration:1.8s}
+@keyframes flash{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+#evo .btn{width:220px;flex:none}
+
+.death svg{width:min(50vw,220px);height:auto}
