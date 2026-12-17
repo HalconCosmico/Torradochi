@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17172d">
+<title>Legend of the Koi — Tamagotchi Evolutivo</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;800;900&display=swap');
+:root{--ink:#252344;--night:#17172d;--panel:#29294b;--panel2:#38385f;--cream:#fff4d8;--pink:#ff8eaa;--mint:#8ee5c2;--gold:#ffd36b;--blue:#82c9f5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#34345b 0,#1d1d39 48%,#141427 100%);color:var(--cream);font-family:Nunito,system-ui,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;color:var(--ink);font-weight:900;transition:transform .12s,filter .12s}button:hover{filter:brightness(1.08);transform:translateY(-2px)}button:active{transform:translateY(1px)}
+.app{max-width:1120px;margin:auto;padding:22px 18px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.logo{font:12px 'Press Start 2P';line-height:1.8;color:var(--gold);text-shadow:3px 3px #8e5277}.day{background:#ffffff14;border:1px solid #ffffff20;border-radius:99px;padding:9px 14px;font-size:12px;font-weight:900}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.85fr);gap:16px}.panel{background:linear-gradient(145deg,#323258,#242442);border:2px solid #565681;border-radius:18px;box-shadow:0 8px 0 #101024,0 16px 35px #08081766;padding:18px}.stage{position:relative;min-height:450px;overflow:hidden;background:linear-gradient(#8ac7dd 0%,#b4e6d6 58%,#5fba9c 59%,#397d79 100%);border:4px solid #f6e5bb;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 18% 22%,#fff9 0 4%,transparent 4.5%),radial-gradient(ellipse at 80% 16%,#fff8 0 5%,transparent 5.5%);pointer-events:none}
+.sun{position:absolute;width:58px;height:58px;background:#ffe69a;border-radius:50%;top:32px;right:48px;box-shadow:0 0 0 10px #ffe69a33,0 0 35px #fff3a5}
+.cloud{position:absolute;top:82px;left:8%;font-size:38px;opacity:.7;filter:grayscale(1) brightness(2)}
+.water{position:absolute;bottom:0;height:24%;width:100%;background:repeating-linear-gradient(0deg,#327d7c 0 8px,#3c9290 8px 13px);opacity:.8}
+.creature-wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;margin-top:24px}
+.creature{width:210px;height:210px;image-rendering:pixelated;filter:drop-shadow(0 10px 0 #173f4a44);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.creature.sleep{animation:sleep 3s ease-in-out infinite}@keyframes sleep{50%{transform:translateY(4px) scale(.98)}}
+.name{font:12px 'Press Start 2P';color:#fff;text-shadow:2px 3px #315d67;margin-top:12px}.speech{position:absolute;z-index:4;top:16px;left:50%;transform:translateX(-50%);background:#fff8df;color:#34304c;border:3px solid #3c5264;border-radius:12px;padding:9px 13px;font-weight:900;font-size:13px;white-space:nowrap;box-shadow:3px 4px #315d67}
+.stage-foot{position:absolute;bottom:13px;z-index:3;color:#eaffef;font-weight:900;text-shadow:1px 2px #285b5b;font-size:12px}
+h2{font:10px 'Press Start 2P';color:var(--gold);margin:0 0 16px;line-height:1.8}.stats{display:grid;gap:13px}.stat-head{display:flex;justify-content:space-between;font-size:12px;font-weight:900;margin-bottom:5px}.bar{height:13px;background:#17172d;border:2px solid #65658b;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;transition:width .4s}.food{background:linear-gradient(90deg,#ff9b80,#ffd36b)}.fun{background:linear-gradient(90deg,#9b8cff,#e1a4ff)}.clean{background:linear-gradient(90deg,#70d9bd,#b4f1d8)}.health{background:linear-gradient(90deg,#ff7399,#ffc0c9)}.xp{background:linear-gradient(90deg,#69bdf3,#b8eaff)}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.action{padding:12px 5px;border-radius:12px;background:#ffe5a7;box-shadow:0 4px #bd8f50;font-size:12px}.action span{display:block;font-size:22px;margin-bottom:5px}.action.blue{background:#bce8ff;box-shadow:0 4px #639cbd}.action.pink{background:#ffc2d2;box-shadow:0 4px #bd7188}.action.green{background:#b9f1d7;box-shadow:0 4px #67aa8b}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tab{background:#ffffff17;color:#e9e5ff;border:1px solid #ffffff24;padding:8px 11px;border-radius:9px;font-size:11px}.tab.active{background:var(--gold);color:#322b4c;border-color:var(--gold)}
+.side-content{min-height:220px}.inventory{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.item{background:#ffffff10;border:1px solid #ffffff20;border-radius:11px;padding:10px 5px;text-align:center;font-size:11px}.item b{display:block;font-size:24px;margin-bottom:4px}.item button{margin-top:7px;background:#b9f1d7;padding:5px 8px;border-radius:7px;font-size:10px}
+.log{display:grid;gap:8px;max-height:250px;overflow:auto}.log-entry{background:#ffffff0d;border-left:3px solid var(--gold);padding:9px 11px;border-radius:5px;font-size:12px}.log-entry small{display:block;color:#b9b8d5;margin-bottom:3px}
+.notice{font-size:12px;color:#c9c8e5;line-height:1.5}.footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;color:#aaa9c9;font-size:11px}.mini-btn{background:#ffffff18;color:#eee;border:1px solid #ffffff30;border-radius:8px;padding:8px 10px;font-size:11px}
+.modal-back{position:fixed;inset:0;background:#080817bb;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-back.show{display:flex}.modal{width:min(440px,100%);background:#303052;border:2px solid #7777a2;border-radius:18px;padding:20px;box-shadow:0 10px 0 #101024}.modal p{font-size:13px;line-height:1.6;color:#ddd}.modal-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}.primary{background:var(--gold);padding:10px 14px;border-radius:9px}.danger{background:#ff9daf;padding:10px 14px;border-radius:9px}
+.debug{display:none;margin-top:14px;background:#17172d;border:1px dashed #8885b5;border-radius:12px;padding:13px}.debug.show{display:block}.debug-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.debug button{background:#c9c1ff;border-radius:7px;padding:7px 9px;font-size:11px}
+.dead{filter:grayscale(1);opacity:.55}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stage{min-height:360px}.top{align-items:flex-start}.logo{font-size:10px}.panel{padding:14px}.creature{width:180px;height:180px}}
+@media(max-width:390px){.actions{gap:6px}.action{font-size:10px}.action span{font-size:19px}.stage{min-height:320px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top"><div class="logo">LEGEND OF THE KOI<br><span style="font:9px Nunito;color:#c8c4e7;letter-spacing:2px">A LITTLE SPIRIT, A GREAT DESTINY</span></div><div class="day" id="day">DÍA 1 · 00:00</div></header>
+ <main class="layout">
+  <section class="panel">
+   <div class="stage" id="stage"><div class="sun"></div><div class="cloud">☁</div><div class="water"></div><div class="speech" id="speech">¡Hola! ¿Me cuidas?</div><div class="creature-wrap"><canvas id="pet" class="creature" width="32" height="32"></canvas><div class="name" id="petName">MOMO</div></div><div class="stage-foot" id="stageFoot">UN PEQUEÑO MISTERIO DEL ESTANQUE</div></div>
+   <div class="actions">
+    <button class="action" onclick="act('feed')"><span>🍡</span>Alimentar</button>
+    <button class="action blue" onclick="act('play')"><span>🎐</span>Jugar</button>
+    <button class="action green" onclick="act('clean')"><span>🫧</span>Limpiar</button>
+    <button class="action pink" onclick="act('pet')"><span>💗</span>Caricia</button>
+    <button class="action" onclick="openChest()"><span>🎁</span>Cofre</button>
+    <button class="action blue" onclick="rest()"><span>🌙</span>Descansar</button>
+   </div>
+   <div class="footer"><span id="statusLine">Tu aventura acaba de comenzar.</span><button class="mini-btn" onclick="toggleDebug()">⚙ Panel de pruebas</button></div>
+   <div class="debug" id="debug"><b style="font-size:12px">PANEL DE DESARROLLO</b><div class="debug-row"><button onclick="debugStat('hunger',100)">Hambre +100</button><button onclick="debugStat('fun',100)">Diversión +100</button><button onclick="debugStat('clean',100)">Higiene +100</button><button onclick="debugStat('health',100)">Salud +100</button></div><div class="debug-row"><button onclick="addItem('scale')">+ Escama arcoíris</button><button onclick="addItem('snack')">+ Dango</button><button onclick="debugEvolve()">Forzar evolución</button><button onclick="debugEvent()">Evento aleatorio</button><button onclick="debugAge()">+1 día</button></div></div>
+  </section>
+  <aside class="panel">
+   <h2>ESTADO DE TU ESPÍRITU</h2>
+   <div class="stats">
+    <div><div class="stat-head"><span>🍡 Hambre</span><span id="hungerV">85%</span></div><div class="bar"><div class="fill food" id="hungerB" style="width:85%"></div></div></div>
+    <div><div class="stat-head"><span>🎐 Diversión</span><span id="funV">80%</span></div><div class="bar"><div class="fill fun" id="funB" style="width:80%"></div></div></div>
+    <div><div class="stat-head"><span>🫧 Higiene</span><span id="cleanV">90%</span></div><div class="bar"><div class="fill clean" id="cleanB" style="width:90%"></div></div></div>
+    <div><div class="stat-head"><span>💗 Salud</span><span id="healthV">100%</span></div><div class="bar"><div class="fill health" id="healthB" style="width:100%"></div></div></div>
+    <div><div class="stat-head"><span>✨ Vínculo / XP</span><span id="xpV">0 / 100</span></div><div class="bar"><div class="fill xp" id="xpB" style="width:0%"></div></div></div>
+   </div>
+   <div style="height:18px"></div>
+   <div class="tabs"><button class="tab active" data-tab="inventory" onclick="tab('inventory')">Inventario</button><button class="tab" data-tab="evolution" onclick="tab('evolution')">Evolución</button><button class="tab" data-tab="history" onclick="tab('history')">Bitácora</button></div>
+   <div class="side-content" id="sideContent"></div>
+   <div style="height:12px"></div><div class="notice" id="needText">Tu slime está descubriendo el mundo. Cuida sus necesidades para fortalecer vuestro vínculo.</div>
+  </aside>
+ </main>
+</div>
+<div class="modal-back" id="modal"><div class="modal"><h2 id="modalTitle">Una aventura nueva</h2><p id="modalText"></p><div class="modal-actions" id="modalActions"></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const defaults=()=>({name:'MOMO',stage:0,day:1,xp:0,hunger:85,fun:80,clean:90,health:100,alive:true,sleeping:false,inventory:{snack:2,scale:0,soap:1,pearl:0},log:[],last:Date.now(),born:Date.now(),evolved:false});
+let s=load();
+function load(){try{let x=JSON.parse(localStorage.getItem('koi-save'));return x?{...defaults(),...x}:defaults()}catch{return defaults()}}
+function save(){s.last=Date.now();localStorage.setItem('koi-save',JSON.stringify(s))}
+function log(msg){s.log.unshift({day:s.day,msg,time:new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})});s.log=s.log.slice(0,35)}
+const stages=[{name:'SLIME',foot:'UN PEQUEÑO MISTERIO DEL ESTANQUE',desc:'Curioso, dulce y algo pegajoso.',need:'El slime necesita cariño y pequeñas comidas para crecer.'},{name:'PEZ KOI',foot:'EL ESPÍRITU QUE NADA CONTRA LA CORRIENTE',desc:'Valiente, elegante y perseverante.',need:'El koi ama jugar en el agua. Una escama arcoíris puede despertar su poder.'},{name:'DRAGÓN',foot:'GUARDIÁN CELESTIAL DEL ESTANQUE',desc:'Sabio, leal y lleno de energía.',need:'¡Tu dragón ha alcanzado su forma legendaria! Sigue cuidándolo.'}];
+function clamp(n){return Math.max(0,Math.min(100,Math.round(n)))}
+function gain(k,n){s[k]=clamp(s[k]+n)}
+function act(a){if(!s.alive)return toast('Tu espíritu ya no está contigo…');if(s.sleeping&&a!=='pet')return toast('Está durmiendo. Dale una caricia para despertarlo.');s.sleeping=false;
+ if(a==='feed'){if(s.inventory.snack<=0)return toast('No quedan dangos. Busca un cofre.');s.inventory.snack--;gain('hunger',28);gain('health',3);s.xp+=5;log('Disfrutó un delicioso dango.')}
+ if(a==='play'){gain('fun',25);gain('hunger',-8);s.xp+=9;log('Jugaste con tu mascota. ¡Qué divertido!')}
+ if(a==='clean'){if(s.inventory.soap>0)s.inventory.soap--;gain('clean',35);gain('health',4);s.xp+=3;log('Un baño de burbujas dejó todo reluciente.')}
+ if(a==='pet'){gain('health',2);s.xp+=4;toast('Tu mascota se siente querida.');log('Le diste una caricia.')}
+ checkEvolution();render();save()}
+function rest(){if(!s.alive)return;if(s.sleeping){s.sleeping=false;toast('¡Ya está despierto!')}else{s.sleeping=true;toast('Zzz… recuperará salud mientras descansa.')}render();save()}
+function tick(){if(!s.alive)return;let now=Date.now(),mins=Math.min(720,(now-s.last)/60000);if(mins<1)return;
+ let rate=mins/4;s.hunger=clamp(s.hunger-rate*1.25);s.fun=clamp(s.fun-rate*.75);s.clean=clamp(s.clean-rate*.45);
+ if(s.sleeping){s.health=clamp(s.health+rate*.7)}else if(s.hunger<20||s.fun<15||s.clean<15){s.health=clamp(s.health-rate*1.1)}else if(s.hunger>65&&s.clean>60){s.health=clamp(s.health+rate*.08)}
+ if(s.health<=0){s.alive=false;log('La luz de tu espíritu se apagó.');showDead()}
+ let elapsed=now-s.born;s.day=Math.max(s.day,Math.floor(elapsed/86400000)+1);s.last=now;checkEvolution();render();save()}
+function checkEvolution(){if(s.stage===0&&s.xp>=100&&s.day>=2){s.stage=1;s.xp=0;s.inventory.scale++;log('¡Evolucionó a PEZ KOI! Encontraste una escama arcoíris.');toast('¡Tu slime ha evolucionado a pez koi!')}
+ if(s.stage===1&&s.xp>=250&&s.inventory.scale>0){s.stage=2;s.inventory.scale--;s.xp=0;log('¡La leyenda se cumple! Tu koi evolucionó a DRAGÓN.');toast('¡Evolución legendaria: DRAGÓN!')}}
+function render(){let stage=stages[s.stage];$('day').textContent=`DÍA ${s.day} · ${new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}`;$('petName').textContent=s.name;$('stageFoot').textContent=stage.foot;$('speech').textContent=!s.alive?'…':s.sleeping?'Zzz…':s.hunger<25?'¿Un dango?':s.fun<25?'¡Juguemos!':s.clean<25?'Necesito un baño…':s.health<35?'Me siento débil…':['¡Hola! ¿Me cuidas?','¡Mira cómo nado!','¡Protejo nuestro estanque!'][s.stage];
+ for(let k of ['hunger','fun','clean','health']){$(k+'V').textContent=Math.round(s[k])+'%';$(k+'B').style.width=s[k]+'%'}
+ $('xpV').textContent=`${s.xp} / ${s.stage===0?100:250}`;$('xpB').style.width=(s.xp/(s.stage===0?100:250)*100)+'%';$('statusLine').textContent=s.alive?(s.sleeping?'Descansando…':stage.desc):'Partida finalizada';$('needText').textContent=stage.need;
+ $('pet').classList.toggle('sleep',s.sleeping);$('pet').classList.toggle('dead',!s.alive);drawPet();renderTab()}
+function drawPet(){let c=$('pet'),x=c.getContext('2d');x.clearRect(0,0,32,32);x.imageSmoothingEnabled=false;
+ const px=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h)};
+ if(s.stage===0){px(9,8,14,2,'#72b8a4');px(6,10,20,10,'#7ed9b7');px(8,20,16,3,'#58ae9a');px(11,7,10,2,'#a4f0cf');px(10,13,3,3,'#28334d');px(20,13,3,3,'#28334d');px(11,14,1,1,'#fff');px(21,14,1,1,'#fff');px(14,18,5,1,'#477d78');px(7,17,2,2,'#f69eb0');px(23,17,2,2,'#f69eb0')}
+ if(s.stage===1){px(5,13,21,10,'#f6a65e');px(9,10,13,4,'#f6a65e');px(2,15,5,5,'#f6a65e');px(25,15,5,5,'#f6a65e');px(10,12,4,3,'#fff0cf');px(18,12,4,3,'#fff0cf');px(12,13,2,2,'#26344c');px(20,13,2,2,'#26344c');px(14,19,4,1,'#a64f62');px(10,17,3,2,'#fff0cf');px(19,17,3,2,'#fff0cf');px(15,8,3,3,'#f6a65e');px(14,24,4,3,'#ed8758')}
+ if(s.stage===2){px(8,11,15,12,'#e98a67');px(12,7,10,7,'#f5a77c');px(18,4,5,5,'#f5a77c');px(9,7,4,5,'#f5a77c');px(6,16,5,6,'#e98a67');px(22,16,5,6,'#e98a67');px(4,22,6,3,'#e98a67');px(23,22,6,3,'#e98a67');px(13,11,3,3,'#fff4d8');px(20,11,3,3,'#fff4d8');px(14,12,1,2,'#26344c');px(21,12,1,2,'#26344c');px(15,18,5,1,'#8e4056');px(11,5,3,3,'#ffd36b');px(21,3,3,3,'#ffd36b');px(13,24,3,4,'#f6c16e');px(19,24,3,4,'#f6c16e');}
+ if(s.stage===2){px(25,7,3,2,'#ffd36b');px(27,5,2,3,'#ffd36b')}
+}
+function tab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));$('sideContent').dataset.tab=t;renderTab()}
+function renderTab(){let t=$('sideContent').dataset.tab||'inventory',el=$('sideContent');if(t==='inventory'){let items=[['snack','🍡','Dango','Alimentar'],['scale','🌈','Escama','Evolución'],['soap','🫧','Jabón','Higiene'],['pearl','🔮','Perla','Colección']];el.innerHTML='<div class="inventory">'+items.map(([id,ico,n,desc])=>`<div class="item"><b>${ico}</b>${n}<br><small>${s.inventory[id]||0} uds.</small>${id==='snack'&&s.inventory[id]>0?'<button onclick="act(\\'feed\\')">Usar</button>':''}${id==='soap'&&s.inventory[id]>0?'<button onclick="act(\\'clean\\')">Usar</button>':''}</div>`).join('')+'</div><p class="notice">Abre cofres para conseguir objetos. Las escamas arcoíris son la llave de la evolución final.</p>'}
+ if(t==='evolution'){el.innerHTML='<div class="log">'+stages.map((a,i)=>`<div class="log-entry"><b>${['🟢','🐟','🐉'][i]} ${a.name}</b><br>${a.desc}<small>${i<s.stage?'DESBLOQUEADO':i===s.stage?'FORMA ACTUAL':'BLOQUEADO'}</small></div>`).join('')+'</div><p class="notice">Slime → Pez koi: alcanza 100 XP y llega al día 2.<br>Pez koi → Dragón: alcanza 250 XP y consume una escama arcoíris.</p>'}
+ if(t==='history'){el.innerHTML='<div class="log">'+(s.log.length?s.log.map(a=>`<div class="log-entry"><small>Día ${a.day} · ${a.time}</small>${a.msg}</div>`).join(''):'<p class="notice">Todavía no hay acontecimientos. ¡Tu historia empieza ahora!</p>')+'</div>'}}
+function addItem(id){s.inventory[id]=(s.inventory[id]||0)+1;log('Conseguiste: '+id+'.');render();save()}
+function openChest(){if(!s.alive)return;let pool=['snack','snack','soap','pearl','scale'],item=pool[Math.floor(Math.random()*pool.length)];s.inventory[item]=(s.inventory[item]||0)+1;let names={snack:'Dango 🍡',soap:'Jabón 🫧',pearl:'Perla misteriosa 🔮',scale:'Escama arcoíris 🌈'};log('Abriste un cofre y encontraste '+names[item]+'.');modal('¡Cofre abierto!',`Has encontrado: <b>${names[item]}</b>.`,[{text:'¡Genial!',fn:closeModal}]);render();save()}
+function debugStat(k,n){gain(k,n);render();save()}function debugEvolve(){if(s.stage<2){s.stage++;s.xp=0;if(s.stage===2&&s.inventory.scale)s.inventory.scale--;log('Evolución forzada desde el panel de pruebas.')}render();save()}function debugEvent(){let e=['Una luciérnaga dejó un dango.','Una lluvia suave refrescó el estanque.','Un espíritu antiguo bendijo a tu mascota.'];let v=e[Math.floor(Math.random()*e.length)];gain('health',10);gain('fun',12);s.inventory.snack++;log(v);toast(v);render();save()}function debugAge(){s.day++;s.xp+=20;checkEvolution();render();save()}
+function toggleDebug(){$('debug').classList.toggle('show')}
+function toast(t){$('speech').textContent=t;setTimeout(()=>{if(s.alive)render()},2200)}
+function modal(t,txt,buttons){$('modalTitle').textContent=t;$('modalText').innerHTML=txt;$('modalActions').innerHTML=buttons.map((b,i)=>`<button class="${i?'mini-btn':'primary'}" onclick="(${b.fn.toString()})()">${b.text}</button>`).join('');$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+function showDead(){modal('La luz se ha apagado…','Tu mascota ha partido hacia el otro lado del estanque. Puedes comenzar una nueva aventura. El progreso anterior se reemplazará.',[{text:'Nueva partida',fn:()=>{s=defaults();log('Una nueva aventura comienza.');closeModal();render();save()}},{text:'Cerrar',fn:closeModal}])}
+function newGame(){s=defaults();log('Una nueva aventura comienza.');render();save()}
+setInterval(tick,15000);render();if(!s.alive)showDead();else if(s.hunger<25||s.fun<20||s.clean<20)toast('¡Tu mascota necesita atención!');window.addEventListener('beforeunload',save);
+if('Notification'in window&&Notification.permission==='default'){setTimeout(()=>{if(confirm('¿Quieres recibir avisos cuando tu mascota necesite cuidados?'))Notification.requestPermission()},5000)}
+setInterval(()=>{if(!s.alive||!('Notification'in window)||Notification.permission!=='granted')return;let n=s.hunger<20?'Tu mascota tiene hambre.':s.fun<15?'Tu mascota quiere jugar.':s.clean<15?'Tu mascota necesita un baño.':null;if(n)new Notification('Legend of the Koi',{body:n})},60000);
+</script>
+</body></html>
