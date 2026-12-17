@@ -10,68 +10,26 @@
   // =====================================================
   // SPRITES: ÚNICAMENTE ARCHIVOS PNG
   // =====================================================
-
-  const STAGES = [
-    {
-      key: 'slime',
-      name: 'SLIME',
-      label: 'Slime',
-      emoji: '🟢',
-      sprite: 'assets/pets/slime.png',
-      alt: 'Slime verde',
-      caption: 'UN PEQUEÑO MISTERIO DEL ESTANQUE',
-      personality: 'Curioso',
-      description: 'Curioso, dulce y algo pegajoso.',
-      request: 'Tu slime está descubriendo el mundo. Cuida sus necesidades para hacerlo crecer.'
-    },
-    {
-      key: 'koi',
-      name: 'PEZ KOI',
-      label: 'Pez koi',
-      emoji: '🐟',
-      sprite: 'assets/pets/koi.png',
-      alt: 'Pez koi naranja y blanco',
-      caption: 'EL ESPÍRITU QUE NADA CONTRA LA CORRIENTE',
-      personality: 'Valiente',
-      description: 'Valiente, elegante y perseverante.',
-      request: 'Tu koi necesita cuidados y una escama arcoíris para despertar su poder legendario.'
-    },
-    {
-      key: 'dragon',
-      name: 'DRAGÓN',
-      label: 'Dragón',
-      emoji: '🐉',
-      sprite: 'assets/pets/dragon.png',
-      alt: 'Dragón oriental naranja',
-      caption: 'GUARDIÁN CELESTIAL DEL ESTANQUE',
-      personality: 'Majestuoso',
-      description: 'Sabio, leal y lleno de energía.',
-      request: '¡Tu dragón ha alcanzado su forma legendaria!'
-    }
-  ];
-
-  const ITEM_INFO = {
-    snack: {
-      name: 'Dango',
-      emoji: '🍡',
-      description: 'Recupera hambre.'
-    },
-    soap: {
-      name: 'Jabón',
-      emoji: '🫧',
-      description: 'Mejora la higiene.'
-    },
-    scale: {
-      name: 'Escama',
-      emoji: '🌈',
-      description: 'Desbloquea la evolución final.'
-    },
-    pearl: {
-      name: 'Perla',
-      emoji: '🔮',
-      description: 'Un recuerdo del estanque.'
-    }
-  };
+const STAGES = [
+  {
+    key: 'slime',
+    name: 'SLIME',
+    sprite: 'assets/pets/slime.png',
+    alt: 'Slime'
+  },
+  {
+    key: 'koi',
+    name: 'PEZ KOI',
+    sprite: 'assets/pets/koi.png',
+    alt: 'Pez koi'
+  },
+  {
+    key: 'dragon',
+    name: 'DRAGÓN',
+    sprite: 'assets/pets/dragon.png',
+    alt: 'Dragón'
+  }
+];
 
   // =====================================================
   // ESTADO DEL JUEGO
